@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vendor Appraisal Tool â Wireframe v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,500;1,500&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --charcoal: #373D40;
+    --ruby: #FF4753;
+    --cream: #ECE7DC;
+    --white: #FFFFFF;
+    --light-grey: #F5F5F5;
+    --mid-grey: #999;
+    --border-grey: #DDD;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    color: var(--charcoal);
+    background: var(--white);
+  }
+
+  /* ââ Wireframe annotation system ââ */
+  .wireframe-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: var(--charcoal);
+    color: var(--white);
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+  .wireframe-bar span { opacity: 0.6; }
+  .wireframe-bar strong { color: var(--ruby); }
+  .wireframe-tag {
+    display: inline-block;
+    background: var(--ruby);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .wireframe-note {
+    background: #FFF8E1;
+    border-left: 3px solid #FFB300;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #5D4037;
+    margin: 16px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .wireframe-note strong { color: #E65100; }
+
+  /* ââ Placeholder box system ââ */
+  .placeholder-box {
+    background: var(--light-grey);
+    border: 2px dashed var(--border-grey);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--mid-grey);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* ââ Layout ââ */
+  .section {
+    padding: 80px 24px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .section--full {
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .section--charcoal { background: var(--charcoal); color: var(--white); }
+  .section--cream { background: var(--cream); }
+  .section--white { background: var(--white); }
+
+  .inner { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* ââ PANEL 1: Hero ââ */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 120px;
+    padding-bottom: 60px;
+    background: var(--charcoal);
+    max-width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, rgba(55,61,64,0.92) 0%, rgba(55,61,64,0.85) 100%),
+      repeating-linear-gradient(
+        45deg,
+        rgba(255,255,255,0.015) 0px,
+        rgba(255,255,255,0.015) 2px,
+        transparent 2px,
+        transparent 40px
+      );
+    z-index: 0;
+  }
+  .hero-bg::after {
+    content: 'Background photo here â low opacity behind content';
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(255,255,255,0.25);
+    border: 1px dashed rgba(255,255,255,0.15);
+    padding: 6px 12px;
+    border-radius: 4px;
+  }
+  .hero-bg-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 80px;
+    color: rgba(255,255,255,0.06);
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
+    width: 100%;
+  }
+
+  .hero-logo {
+    width: 220px;
+    height: auto;
+    margin-bottom: 48px;
+  }
+
+  .hero h1 {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ruby);
+    margin-bottom: 16px;
+  }
+
+  .hero h2 {
+    font-size: 42px;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--white);
+    margin-bottom: 12px;
+    max-width: 600px;
+  }
+
+  .hero .subhead {
+    font-size: 18px;
+    color: var(--cream);
+    margin-bottom: 40px;
+    max-width: 520px;
+    line-height: 1.5;
+    opacity: 0.8;
+  }
+
+  /* ââ Address input ââ */
+  .address-input-wrapper {
+    position: relative;
+    max-width: 560px;
+    margin-bottom: 12px;
+  }
+  .address-input {
+    width: 100%;
+    padding: 20px 24px;
+    font-size: 17px;
+    font-family: inherit;
+    border: 2px solid var(--border-grey);
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 0.2s;
+    background: var(--white);
+  }
+  .address-input:focus {
+    border-color: var(--ruby);
+  }
+  .address-input::placeholder {
+    color: #BBB;
+  }
+  .address-hint {
+    font-size: 13px;
+    color: var(--cream);
+    opacity: 0.5;
+    margin-top: 8px;
+    max-width: 560px;
+  }
+
+  /* ââ Autocomplete dropdown (simulated) ââ */
+  .autocomplete-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0; right: 0;
+    background: white;
+    border: 2px solid var(--border-grey);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    overflow: hidden;
+    display: none;
+    z-index: 10;
+  }
+  .autocomplete-dropdown.visible { display: block; }
+  .autocomplete-item {
+    padding: 14px 24px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.15s;
+    border-bottom: 1px solid #F0F0F0;
+  }
+  .autocomplete-item:last-child { border-bottom: none; }
+  .autocomplete-item:hover { background: var(--cream); }
+  .autocomplete-item small { color: var(--mid-grey); }
+
+  /* ââ Market Snapshot Panel ââ */
+  .snapshot-panel {
+    max-width: 560px;
+    margin-top: 32px;
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.6s ease, opacity 0.4s ease;
+  }
+  .snapshot-panel.visible {
+    max-height: 800px;
+    opacity: 1;
+  }
+  .snapshot-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .snapshot-header .pulse {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--ruby);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .snapshot-header span {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ruby);
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .stat-card .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--cream);
+    opacity: 0.6;
+    margin-bottom: 6px;
+  }
+  .stat-card .value {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .stat-card .delta {
+    font-size: 13px;
+    color: var(--ruby);
+    margin-top: 4px;
+  }
+
+  .recent-sales { margin-bottom: 24px; }
+  .recent-sales h4 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--cream);
+    opacity: 0.6;
+    margin-bottom: 12px;
+  }
+  .sale-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 14px;
+    color: var(--cream);
+  }
+  .sale-row:last-child { border-bottom: none; }
+  .sale-row .address { flex: 1; }
+  .sale-row .price { font-weight: 600; margin-left: 16px; color: var(--white); }
+  .sale-row .date { color: var(--cream); opacity: 0.5; margin-left: 16px; font-size: 13px; }
+
+  .snapshot-cta {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .snapshot-cta p {
+    font-size: 15px;
+    color: var(--cream);
+    max-width: 360px;
+  }
+  .snapshot-cta p strong { color: var(--ruby); }
+  .snapshot-cta .arrow {
+    font-size: 24px;
+    color: var(--ruby);
+    animation: bounce-down 1.5s infinite;
+  }
+  @keyframes bounce-down {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* ââ PANEL 2: Detail form ââ */
+  .form-section {
+    padding: 80px 24px;
+  }
+  .form-section h2 {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ruby);
+    margin-bottom: 8px;
+  }
+  .form-section h3 {
+    font-size: 28px;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .form-section .subtext {
+    font-size: 15px;
+    color: var(--mid-grey);
+    margin-bottom: 36px;
+    max-width: 480px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    max-width: 560px;
+    margin-bottom: 24px;
+  }
+  .form-grid .full-width { grid-column: 1 / -1; }
+  .form-field {
+    padding: 16px 20px;
+    font-size: 15px;
+    font-family: inherit;
+    border: 2px solid var(--border-grey);
+    border-radius: 10px;
+    outline: none;
+    background: var(--white);
+    color: var(--mid-grey);
+  }
+
+  .submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 40px;
+    background: var(--ruby);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .submit-btn:hover { background: #E8333F; }
+  .submit-note {
+    font-size: 13px;
+    color: var(--mid-grey);
+    margin-top: 12px;
+  }
+
+  /* ââ PANEL 3: Comparison ââ */
+  .comparison {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    gap: 0;
+    align-items: stretch;
+    margin-top: 32px;
+  }
+  .compare-card {
+    border-radius: 12px;
+    padding: 32px 28px;
+  }
+  .compare-card--them {
+    background: var(--light-grey);
+    border: 2px solid var(--border-grey);
+  }
+  .compare-card--us {
+    background: var(--charcoal);
+    color: var(--white);
+  }
+  .compare-vs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--mid-grey);
+  }
+  .compare-card h4 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 16px;
+    opacity: 0.6;
+  }
+  .compare-card h3 {
+    font-size: 22px;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 500;
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+  .compare-card--us h3 { color: var(--ruby); }
+  .compare-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .compare-item .icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    margin-top: 2px;
+  }
+  .compare-card--them .icon { background: #E0E0E0; color: var(--mid-grey); }
+  .compare-card--us .icon { background: var(--ruby); color: white; }
+
+  /* ââ PANEL 4: Testimonials + trust ââ */
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin-top: 32px;
+  }
+  .testimonial-card {
+    background: var(--white);
+    border: 2px solid #EEE;
+    border-radius: 12px;
+    padding: 28px 24px;
+  }
+  .testimonial-card .stars {
+    color: #FFB300;
+    font-size: 16px;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+  }
+  .testimonial-card .quote {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+  .testimonial-card .author {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .partner-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid #EEE;
+  }
+  .partner-logo {
+    width: 100px;
+    height: 32px;
+  }
+
+  .final-cta {
+    text-align: center;
+    margin-top: 48px;
+  }
+  .final-cta p {
+    font-size: 15px;
+    color: var(--mid-grey);
+    margin-bottom: 20px;
+  }
+
+  /* ââ Screen labels ââ */
+  .screen-label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    margin-bottom: 8px;
+  }
+  .screen-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-grey);
+  }
+  .hero .screen-label::after { background: rgba(255,255,255,0.15); }
+  .screen-label span {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ruby);
+    white-space: nowrap;
+    background: var(--ruby);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 4px;
+  }
+
+  /* ââ Footer ââ */
+  .site-footer {
+    background: var(--charcoal);
+    padding: 40px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .footer-logo {
+    width: 180px;
+    height: auto;
+    opacity: 0.7;
+  }
+
+  /* ââ Responsive ââ */
+  @media (max-width: 700px) {
+    .hero h2 { font-size: 30px; }
+    .stat-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .comparison { grid-template-columns: 1fr; }
+    .compare-vs { padding: 12px; }
+    .testimonial-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Wireframe header bar -->
+<div class="wireframe-bar">
+  <div><strong>WIREFRAME</strong> <span>&nbsp;|&nbsp; Vendor Appraisal Tool â New Landing Page Structure</span></div>
+  <span>v1 â 26 Mar 2026</span>
+</div>
+
+<!-- âââââââââââââââââââââââââââââââââââââââââââ -->
+<!-- PANEL 1: HERO + ADDRESS + INSTANT SNAPSHOT -->
+<!-- âââââââââââââââââââââââââââââââââââââââââââ -->
+<div class="hero">
+  <div class="hero-bg"><span class="hero-bg-icon">&#x1f3e0;</span></div>
+  <div class="hero-inner">
+  <div class="screen-label"><span>Panel 1 â Hero + Instant Value</span></div>
+
+  <svg class="hero-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 776.4 134.5"><defs><style>.lp0{fill:#ff4753}.lp1{fill:#fff}</style></defs><path class="lp0" d="M61.5,134.5L0,100.8V0h63.3c26.5,0,48,21.1,48,47s-21.5,47-48,47h-1.8v40.5ZM10.3,94.7l40.9,22.4V35.4L10.3,13.8v80.9ZM61.5,83.8h1.8c20.8,0,37.7-16.5,37.7-36.7S84.1,10.3,63.3,10.3H25.6s35.9,18.9,35.9,18.9v54.6Z"/><path class="lp1" d="M162,106.1V31.6l24.5-.5c20-.4,29.9,9.4,29.9,21.5s-14.5,25.2-30.9,25.2-6.2-.2-8.8-.5v28.8h-14.6ZM176.6,38v32.5c2.3.5,5.1.7,8.1.7,9.3,0,16.1-6.5,16.1-16.5s-6.3-16.7-16.6-16.7h-7.6ZM223.7,106.1v-53.2l12.8-3v10.6h.6c3.1-7.2,8.1-11,14.5-11s5.4.7,7.6,2l-2.4,12.1c-2.2-2.4-4.5-3.8-7.8-3.8-5.6,0-10.6,5.7-12.5,17.4v28.8h-12.8ZM260.9,79.5c0-17,11.6-29.9,29.2-29.9s27.2,12.1,27.2,28.4-11.6,29.9-29.2,29.9-27.2-12.1-27.2-28.4ZM303.5,80.3c0-16.6-6.6-24-14.9-24s-14,7.6-14,21,6.6,24,14.8,24,14.1-7.8,14.1-21ZM327.5,106.1v-47.8h-8.7v-6.9h8.7v-2.6c0-18,7.9-25.9,21.3-25.9s10.8,2,15.1,4.7l-4.1,8.7c-2.3-3.8-6-6.7-10.3-6.7s-9.1,4.4-9.1,13.5v8.4h15.8v6.9h-15.8v47.8h-12.9ZM407,101.6c-4.7,3.9-10.6,6.3-19.4,6.3-16.1,0-27.5-11.2-27.5-28.4s11.8-29.9,27.4-29.9,22.9,9.4,22.9,22.5-.1,3.9-.5,5.9h-36c0,12.7,6,23.1,17.6,23.1s8.8-1.8,12.3-4.8l3.1,5.4ZM397.3,71.8c0-9.6-3.2-15.7-10.3-15.7s-11,5.9-12.7,15.7h22.9ZM419.9,94.5c3.7,4.2,8.8,6.8,15.3,6.8s11.5-2.5,11.5-7.4-3.1-6.8-12.4-9.8c-11.5-3.7-18.3-8.2-18.3-17.9s7.6-16.6,21.5-16.6,14,1.6,19.5,4.5l-3.8,8.8c-3.7-4.1-9.1-6.8-15.4-6.8s-10,2.5-10,6.6,2.5,6.2,11.6,9.3c13.1,4.5,19.1,9,19.1,17.9s-8,17.9-23.1,17.9-14-1.7-19.2-4.5l3.8-8.8ZM466.8,94.5c3.7,4.2,8.8,6.8,15.3,6.8s11.5-2.5,11.5-7.4-3.1-6.8-12.4-9.8c-11.5-3.7-18.3-8.2-18.3-17.9s7.6-16.6,21.5-16.6,14,1.6,19.5,4.5l-3.8,8.8c-3.7-4.1-9.1-6.8-15.4-6.8s-10,2.5-10,6.6,2.5,6.2,11.6,9.3c13.1,4.5,19.1,9,19.1,17.9s-8,17.9-23.1,17.9-14-1.7-19.2-4.5l3.8-8.8ZM512,32.8c0-4.7,3.7-8.4,8.1-8.4s8.1,3.7,8.1,8.4-3.7,8.2-8.1,8.2-8.1-3.7-8.1-8.2ZM513.7,106.1v-53.2l12.9-3v56.2h-12.9ZM534.8,79.5c0-17,11.6-29.9,29.2-29.9s27.2,12.1,27.2,28.4-11.6,29.9-29.2,29.9-27.2-12.1-27.2-28.4ZM577.5,80.3c0-16.6-6.6-24-14.9-24s-14,7.6-14,21,6.6,24,14.8,24,14.1-7.8,14.1-21ZM634.7,106.1v-33.8c0-8.5-2.7-12.2-9.4-12.2s-9.6,3.7-12.7,7.6v38.4h-12.8v-53.2l12.8-3v8.8h.6c6-5.9,11.9-9.2,19.1-9.2,10.8,0,15.3,8,15.3,18.2v38.4h-12.9ZM688.1,106.1v-7.5h-.5c-3.9,5.9-9.4,9.3-17.4,9.3s-14.8-6-14.8-14.7,10.8-17.1,29.8-21.6l3-.7v-2.5c0-8.6-2.4-12.1-9.4-12.1s-10.5,3.3-15.1,9.7l-5.3-8c7.8-6.1,14.2-8.4,23.3-8.4,13.7,0,19.4,6.9,19.4,22.8v33.7h-12.9ZM688.1,76.7l-2.9.8c-12.2,3.6-16.8,8-16.8,13s3.3,7.9,7.6,7.9,9.3-3.2,12.1-7.2v-14.6ZM712.6,106.1V25.9l12.8-3.1v83.3h-12.8ZM737.9,94.5c3.7,4.2,8.8,6.8,15.3,6.8s11.5-2.5,11.5-7.4-3.1-6.8-12.4-9.8c-11.5-3.7-18.3-8.2-18.3-17.9s7.6-16.6,21.5-16.6,14,1.6,19.5,4.5l-3.8,8.8c-3.7-4.1-9.1-6.8-15.4-6.8s-10,2.5-10,6.6,2.5,6.2,11.6,9.3c13.1,4.5,19.1,9,19.1,17.9s-8,17.9-23.1,17.9-14-1.7-19.2-4.5l3.8-8.8Z"/></svg>
+
+  <h1>Tagline <em style="color:var(--ruby); font-style:italic;">here</em></h1>
+  <h2>Headline <em style="color:var(--ruby); font-style:italic;">here</em></h2>
+  <p class="subhead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+
+  <div class="address-input-wrapper">
+    <input
+      type="text"
+      class="address-input"
+      id="addressInput"
+      placeholder="Start typing your property address..."
+      autocomplete="off"
+    />
+    <div class="autocomplete-dropdown" id="dropdown">
+      <div class="autocomplete-item" data-address="42 Harbour Street, Mosman NSW 2088">42 Harbour Street, <small>Mosman NSW 2088</small></div>
+      <div class="autocomplete-item" data-address="42 Harris Street, Pyrmont NSW 2009">42 Harris Street, <small>Pyrmont NSW 2009</small></div>
+      <div class="autocomplete-item" data-address="42 Hastings Road, Terrigal NSW 2260">42 Hastings Road, <small>Terrigal NSW 2260</small></div>
+    </div>
+    <p class="address-hint">Micro-copy here</p>
+  </div>
+
+  <!-- Snapshot panel â hidden until address selected -->
+  <div class="snapshot-panel" id="snapshotPanel">
+    <div class="snapshot-header">
+      <div class="pulse"></div>
+      <span>Market snapshot for Mosman, NSW 2088</span>
+    </div>
+
+    <div class="wireframe-note">
+      <strong>Design note:</strong> This panel animates in the moment a vendor selects their address. They see real suburb data before submitting the form. This is the key UX differentiator.
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="label">Median price</div>
+        <div class="value">$X.XXm</div>
+        <div class="delta">[Trend â data driven]</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Days on market</div>
+        <div class="value">XX</div>
+        <div class="delta">[vs suburb avg]</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Sales (90 days)</div>
+        <div class="value">XX</div>
+        <div class="delta">[Seasonal context]</div>
+      </div>
+    </div>
+
+    <div class="recent-sales">
+      <h4>Recent sales nearby</h4>
+      <div class="sale-row">
+        <span class="address">[Address from API]</span>
+        <span class="price">$X,XXX,XXX</span>
+        <span class="date">[Date]</span>
+      </div>
+      <div class="sale-row">
+        <span class="address">[Address from API]</span>
+        <span class="price">$X,XXX,XXX</span>
+        <span class="date">[Date]</span>
+      </div>
+      <div class="sale-row">
+        <span class="address">[Address from API]</span>
+        <span class="price">$X,XXX,XXX</span>
+        <span class="date">[Date]</span>
+      </div>
+    </div>
+
+    <div class="wireframe-note">
+      <strong>Content note:</strong> The above stats and sales are all generated by Claude from Cotality API data. Plain English, not a data dump. Claude also writes a 1â2 sentence contextual summary here (e.g. seasonal trends, market direction).
+    </div>
+
+    <div class="snapshot-cta">
+      <p><strong>CTA headline here.</strong> Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      <span class="arrow">â</span>
+    </div>
+  </div>
+  </div>
+</div>
+
+
+<!-- âââââââââââââââââââââââââââââââââââ -->
+<!-- PANEL 2: DETAIL CAPTURE FORM      -->
+<!-- âââââââââââââââââââââââââââââââââââ -->
+<div class="section--cream">
+  <div class="section form-section" style="padding-top:60px; padding-bottom:80px;">
+    <div class="screen-label"><span>Panel 2 â Detail Capture</span></div>
+
+    <h2>Section label <em style="font-style:italic;">here</em></h2>
+    <h3>Headline <em style="color:var(--ruby); font-style:italic;">here</em></h3>
+    <p class="subtext">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation.</p>
+
+    <div class="form-grid">
+      <div class="form-field">First name</div>
+      <div class="form-field">Last name</div>
+      <div class="form-field full-width">Email address</div>
+      <div class="form-field">Phone number</div>
+      <div class="form-field">Property type â¾</div>
+      <div class="form-field full-width">Anything else we should know? (optional)</div>
+    </div>
+
+    <button class="submit-btn">Button label <em style="font-style:italic;">here</em> â</button>
+    <p class="submit-note">Trust line micro-copy here</p>
+
+    <div class="wireframe-note" style="margin-top: 24px;">
+      <strong>UX note:</strong> On submit, the vendor receives a branded PDF via email (Layer 2). Simultaneously, the nominated agent receives their brief (Layer 3). The page shows a confirmation state â could be a summary of what was sent, or a preview of the PDF cover.
+    </div>
+  </div>
+</div>
+
+
+<!-- âââââââââââââââââââââââââââââââââââ -->
+<!-- PANEL 3: COMPARISON (VS SECTION)  -->
+<!-- âââââââââââââââââââââââââââââââââââ -->
+<div class="section">
+  <div class="screen-label"><span>Panel 3 â Why This Is Different</span></div>
+
+  <div style="text-align:center; margin-bottom: 8px;">
+    <h2 style="font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--ruby);">Section label <em style="font-style:italic;">here</em></h2>
+    <h3 style="font-size:28px; font-family:'Source Serif 4', Georgia, serif; font-weight:500; margin-bottom:8px;">Headline <em style="color:var(--ruby); font-style:italic;">here</em></h3>
+    <p style="font-size:15px; color:var(--mid-grey); max-width: 480px; margin: 0 auto 12px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+  </div>
+
+  <div class="comparison">
+    <div class="compare-card compare-card--them">
+      <h4>Label <em style="font-style:italic;">here</em></h4>
+      <h3>Headline <em style="color:var(--ruby); font-style:italic;">here</em></h3>
+      <div class="compare-item"><span class="icon">~</span> Lorem ipsum dolor sit amet consectetur</div>
+      <div class="compare-item"><span class="icon">~</span> Sed do eiusmod tempor incididunt ut labore</div>
+      <div class="compare-item"><span class="icon">~</span> Ut enim ad minim veniam quis nostrud</div>
+      <div class="compare-item"><span class="icon">~</span> Duis aute irure dolor in reprehenderit</div>
+    </div>
+    <div class="compare-vs">VS</div>
+    <div class="compare-card compare-card--us">
+      <h4>Label <em style="font-style:italic;">here</em></h4>
+      <h3>Headline <em style="color:var(--ruby); font-style:italic;">here</em></h3>
+      <div class="compare-item"><span class="icon">â</span> Lorem ipsum dolor sit amet consectetur</div>
+      <div class="compare-item"><span class="icon">â</span> Sed do eiusmod tempor incididunt ut labore</div>
+      <div class="compare-item"><span class="icon">â</span> Ut enim ad minim veniam quis nostrud</div>
+      <div class="compare-item"><span class="icon">â</span> Duis aute irure dolor in reprehenderit</div>
+    </div>
+  </div>
+
+  <div class="wireframe-note" style="margin-top: 24px;">
+    <strong>Content note:</strong> This section is adapted from the existing "vs" comparison on the current page â the strongest piece of content there. Tightened to a side-by-side card layout.
+  </div>
+</div>
+
+
+<!-- âââââââââââââââââââââââââââââââââââ -->
+<!-- PANEL 4: TESTIMONIALS + TRUST     -->
+<!-- âââââââââââââââââââââââââââââââââââ -->
+<div class="section--cream" style="padding: 80px 24px;">
+  <div class="inner">
+    <div class="screen-label"><span>Panel 4 â Trust & Social Proof</span></div>
+
+    <div style="text-align:center; margin-bottom: 8px;">
+      <h2 style="font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--ruby);">Section label <em style="font-style:italic;">here</em></h2>
+      <h3 style="font-size:28px; font-family:'Source Serif 4', Georgia, serif; font-weight:500;">Headline <em style="color:var(--ruby); font-style:italic;">here</em></h3>
+    </div>
+
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="stars">âââââ</div>
+        <p class="quote">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        <p class="author">Name A.</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">âââââ</div>
+        <p class="quote">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        <p class="author">Name B.</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">âââââ</div>
+        <p class="quote">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+        <p class="author">Name C.</p>
+      </div>
+    </div>
+
+    <div class="partner-strip">
+      <div class="placeholder-box partner-logo">Partner 1</div>
+      <div class="placeholder-box partner-logo">Partner 2</div>
+      <div class="placeholder-box partner-logo">Partner 3</div>
+      <div class="placeholder-box partner-logo">Partner 4</div>
+    </div>
+
+    <div class="final-cta">
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      <button class="submit-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Button label <em style="font-style:italic;">here</em> â</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- âââââââââââââââââââââââââââââââ -->
+<!-- FOOTER                         -->
+<!-- âââââââââââââââââââââââââââââââ -->
+<footer class="site-footer">
+  <svg class="footer-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 776.4 134.5"><defs><style>.fp0{fill:#ff4753}.fp1{fill:#fff}</style></defs><path class="fp0" d="M61.5,134.5L0,100.8V0h63.3c26.5,0,48,21.1,48,47s-21.5,47-48,47h-1.8v40.5ZM10.3,94.7l40.9,22.4V35.4L10.3,13.8v80.9ZM61.5,83.8h1.8c20.8,0,37.7-16.5,37.7-36.7S84.1,10.3,63.3,10.3H25.6s35.9,18.9,35.9,18.9v54.6Z"/><path class="fp1" d="M162,106.1V31.6l24.5-.5c20-.4,29.9,9.4,29.9,21.5s-14.5,25.2-30.9,25.2-6.2-.2-8.8-.5v28.8h-14.6ZM176.6,38v32.5c2.3.5,5.1.7,8.1.7,9.3,0,16.1-6.5,16.1-16.5s-6.3-16.7-16.6-16.7h-7.6ZM223.7,106.1v-53.2l12.8-3v10.6h.6c3.1-7.2,8.1-11,14.5-11s5.4.7,7.6,2l-2.4,12.1c-2.2-2.4-4.5-3.8-7.8-3.8-5.6,0-10.6,5.7-12.5,17.4v28.8h-12.8ZM260.9,79.5c0-17,11.6-29.9,29.2-29.9s27.2,12.1,27.2,28.4-11.6,29.9-29.2,29.9-27.2-12.1-27.2-28.4ZM303.5,80.3c0-16.6-6.6-24-14.9-24s-14,7.6-14,21,6.6,24,14.8,24,14.1-7.8,14.1-21ZM327.5,106.1v-47.8h-8.7v-6.9h8.7v-2.6c0-18,7.9-25.9,21.3-25.9s10.8,2,15.1,4.7l-4.1,8.7c-2.3-3.8-6-6.7-10.3-6.7s-9.1,4.4-9.1,13.5v8.4h15.8v6.9h-15.8v47.8h-12.9ZM407,101.6c-4.7,3.9-10.6,6.3-19.4,6.3-16.1,0-27.5-11.2-27.5-28.4s11.8-29.9,27.4-29.9,22.9,9.4,22.9,22.5-.1,3.9-.5,5.9h-36c0,12.7,6,23.1,17.6,23.1s8.8-1.8,12.3-4.8l3.1,5.4ZM397.3,71.8c0-9.6-3.2-15.7-10.3-15.7s-11,5.9-12.7,15.7h22.9ZM419.9,94.5c3.7,4.2,8.8,6.8,15.3,6.8s11.5-2.5,11.5-7.4-3.1-6.8-12.4-9.8c-11.5-3.7-18.3-8.2-18.3-17.9s7.6-16.6,21.5-16.6,14,1.6,19.5,4.5l-3.8,8.8c-3.7-4.1-9.1-6.8-15.4-6.8s-10,2.5-10,6.6,2.5,6.2,11.6,9.3c13.1,4.5,19.1,9,19.1,17.9s-8,17.9-23.1,17.9-14-1.7-19.2-4.5l3.8-8.8ZM466.8,94.5c3.7,4.2,8.8,6.8,15.3,6.8s11.5-2.5,11.5-7.4-3.1-6.8-12.4-9.8c-11.5-3.7-18.3-8.2-18.3-17.9s7.6-16.6,21.5-16.6,14,1.6,19.5,4.5l-3.8,8.8c-3.7-4.1-9.1-6.8-15.4-6.8s-10,2.5-10,6.6,2.5,6.2,11.6,9.3c13.1,4.5,19.1,9,19.1,17.9s-8,17.9-23.1,17.9-14-1.7-19.2-4.5l3.8-8.8ZM512,32.8c0-4.7,3.7-8.4,8.1-8.4s8.1,3.7,8.1,8.4-3.7,8.2-8.1,8.2-8.1-3.7-8.1-8.2ZM513.7,106.1v-53.2l12.9-3v56.2h-12.9ZM534.8,79.5c0-17,11.6-29.9,29.2-29.9s27.2,12.1,27.2,28.4-11.6,29.9-29.2,29.9-27.2-12.1-27.2-28.4ZM577.5,80.3c0-16.6-6.6-24-14.9-24s-14,7.6-14,21,6.6,24,14.8,24,14.1-7.8,14.1-21ZM634.7,106.1v-33.8c0-8.5-2.7-12.2-9.4-12.2s-9.6,3.7-12.7,7.6v38.4h-12.8v-53.2l12.8-3v8.8h.6c6-5.9,11.9-9.2,19.1-9.2,10.8,0,15.3,8,15.3,18.2v38.4h-12.9ZM688.1,106.1v-7.5h-.5c-3.9,5.9-9.4,9.3-17.4,9.3s-14.8-6-14.8-14.7,10.8-17.1,29.8-21.6l3-.7v-2.5c0-8.6-2.4-12.1-9.4-12.1s-10.5,3.3-15.1,9.7l-5.3-8c7.8-6.1,14.2-8.4,23.3-8.4,13.7,0,19.4,6.9,19.4,22.8v33.7h-12.9ZM688.1,76.7l-2.9.8c-12.2,3.6-16.8,8-16.8,13s3.3,7.9,7.6,7.9,9.3-3.2,12.1-7.2v-14.6ZM712.6,106.1V25.9l12.8-3.1v83.3h-12.8ZM737.9,94.5c3.7,4.2,8.8,6.8,15.3,6.8s11.5-2.5,11.5-7.4-3.1-6.8-12.4-9.8c-11.5-3.7-18.3-8.2-18.3-17.9s7.6-16.6,21.5-16.6,14,1.6,19.5,4.5l-3.8,8.8c-3.7-4.1-9.1-6.8-15.4-6.8s-10,2.5-10,6.6,2.5,6.2,11.6,9.3c13.1,4.5,19.1,9,19.1,17.9s-8,17.9-23.1,17.9-14-1.7-19.2-4.5l3.8-8.8Z"/></svg>
+</footer>
+
+
+<!-- âââââââââââââââââââââââââââââââ -->
+<!-- Simple interaction simulation  -->
+<!-- âââââââââââââââââââââââââââââââ -->
+<script>
+  const input = document.getElementById('addressInput');
+  const dropdown = document.getElementById('dropdown');
+  const snapshot = document.getElementById('snapshotPanel');
+  const items = dropdown.querySelectorAll('.autocomplete-item');
+
+  input.addEventListener('input', () => {
+    if (input.value.length >= 2) {
+      dropdown.classList.add('visible');
+    } else {
+      dropdown.classList.remove('visible');
+    }
+  });
+
+  input.addEventListener('blur', () => {
+    setTimeout(() => dropdown.classList.remove('visible'), 200);
+  });
+
+  items.forEach(item => {
+    item.addEventListener('click', () => {
+      input.value = item.dataset.address;
+      dropdown.classList.remove('visible');
+      // Reveal the snapshot panel
+      setTimeout(() => {
+        snapshot.classList.add('visible');
+      }, 200);
+    });
+  });
+</script>
+
+</body>
+</html>
